@@ -5,10 +5,11 @@
 - **Live:** https://unconference-ruby.vercel.app (demo mode: `?demo=1`). The repository is public.
 - **Result:** first prize at the Speedrun: Buildathon powered by Anthropic, Builders’ Day, Product
   (Un)Conference ’26, Bengaluru, 22 November 2026, among 100+ builders.
-- **Checks:** 300 unit checks across eight test files and 60 end-to-end checks against production.
+- **Checks:** 413 unit checks across twelve test files and 60 end-to-end checks against production.
 - **Built and working:** squat form check, live squat coach (beta), knee bend from a photo, daily check-in
   (typed or voice), warning-sign check, today's plan, physio's advice, 10-minute plan, My recovery, sharing
-  with the physio, Activity card (sample data), local profiles, protocol-based plans (v1, doses provisional).
+  with the physio, Activity card (sample data), local profiles, protocol-based plans (v1, doses provisional),
+  per-profile history, cautions surfacing, Apple Health import, Google Fit connection (off by default).
 - **Samples:** two stock squat clips ("Wrong angle", "Clean squat"), one knee-bend photo and one fictional
   physio note. See [`public/samples/CREDITS.md`](public/samples/CREDITS.md).
 
@@ -65,8 +66,8 @@ Removal needs `--confirm-name`. A redeploy is needed after every change.
 
 - **Seeded:** the sample patient (Arjun), his history, the weekly sessions strip, the rehab phases and
   the names of the surgeon and physio. Users can create their own local profile, stored only in the
-  browser; real profiles train from protocol v1 but still see seeded session history. No server login
-  and no database yet.
+  browser; real profiles train from protocol v1 and build their own history from check-ins and ROM
+  measurements. No server login and no database yet.
 - **Protocol v1 doses are provisional** until the physio confirms them (review copy: `docs/PROTOCOL_REVIEW.md`).
   Not for real patients yet.
 - **Sample data:** the Activity card. The Google Health sign-in on `google-health` connected, but the test

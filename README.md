@@ -86,8 +86,8 @@ camera (live coach)                   never leaves the browser                  
 
 ## Quality and safety
 
-- **300 unit checks** across eight test files (`npm test`): plan decisions, warning-sign phrases in English and
-  Hinglish with false-alarm controls, pose logic, share links, the access lock, local profiles, protocol.
+- **413 unit checks** across twelve test files (`npm test`): plan decisions, warning-sign phrases in English and
+  Hinglish with false-alarm controls, pose logic, share links, the access lock, local profiles, protocol, history, wearables.
 - **60 end-to-end checks** against the deployed site (`evals/run.sh`): pages, response contracts, bad input,
   locked routes and security headers.
 - **Test first for every bug.** Each fix started as a failing test.
