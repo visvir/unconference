@@ -50,3 +50,5 @@ yarn-error.log*
 next-env.d.ts
 app-tmp/
 public/test-heavy/
+.worktrees/
+rehabilitation-protocol-for-ACL*.pdf

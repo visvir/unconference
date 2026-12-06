@@ -9,6 +9,10 @@ import VoiceInput from "@/components/VoiceInput";
 import { useActivePatient } from "@/lib/useActivePatient";
 import { appendCheckIn, lastSession, refreshHistorySnapshots, syntheticYesterday, todayISO } from "@/lib/history";
 import { checkRedFlags, decidePlan } from "@/lib/rules";
+import { cautionsFor, phaseForWeek } from "@/lib/protocol";
+import { effectiveYesterday } from "@/lib/realUser";
+import type { LoadAnswer } from "@/lib/realUser";
+import Cautions from "@/components/Cautions";
 import type { DailyPlan, RedFlagResult, Swelling } from "@/lib/types";
 
 const EXAMPLE = "Kal squats badhaye the, aaj knee thoda swollen aur stairs pe khichav";
@@ -21,6 +25,7 @@ export default function CheckInPage() {
   const notes = useSyncExternalStore(noop, loadNotes, () => null);
   const [text, setText] = useState("");
   const [swelling, setSwelling] = useState<Swelling | null>(null);
+  const [load, setLoad] = useState<LoadAnswer | null>(null);
   const [redFlag, setRedFlag] = useState<RedFlagResult | null>(null);
   const [plan, setPlan] = useState<DailyPlan | null>(null);
   const [explaining, setExplaining] = useState(false);
@@ -33,6 +38,19 @@ export default function CheckInPage() {
   const yesterday = isSample
     ? patient.sessions[patient.sessions.length - 1]
     : (lastSession(patient.sessions) ?? syntheticYesterday());
+  // Real profiles answer the load question; the sample keeps its seeded session.
+  const effective = useMemo(
+    () => effectiveYesterday(yesterday, load, isSample),
+    [yesterday, load, isSample],
+  );
+  const cautions = useMemo(
+    () =>
+      cautionsFor(phaseForWeek(patient.profile.weeksPostOp), {
+        graft: patient.profile.graft,
+        meniscusRepair: patient.profile.meniscusRepair,
+      }),
+    [patient.profile],
+  );
   const q = demo ? "?demo=1" : "";
   const base = useMemo(
     () => (notes ? applyNotes(patient.todayPlan, notes.instructions) : { exercises: patient.todayPlan, changes: [] }),
@@ -56,7 +74,7 @@ export default function CheckInPage() {
       return;
     }
     // 2. Fixed rule decides the plan.
-    const p = decidePlan(yesterday, { text, swelling }, audit, base.exercises);
+    const p = decidePlan(effective, { text, swelling }, audit, base.exercises);
     setPlan(p);
     // Real profiles keep every check-in and its decision; the sample keeps nothing.
     if (!isSample && profile) {
@@ -198,6 +216,29 @@ export default function CheckInPage() {
         ))}
       </div>
 
+      {!isSample && (
+        <>
+          <p className="mt-5 text-sm font-semibold text-ink">
+            Yesterday&apos;s training effort, compared to the day before
+          </p>
+          <div className="mt-2 grid grid-cols-3 gap-2">
+            {(["less", "same", "more"] as LoadAnswer[]).map((l) => (
+              <button
+                key={l}
+                onClick={() => {
+                  setLoad(l);
+                  setPlan(null);
+                  reqId.current++;
+                }}
+                className={`btn capitalize ${load === l ? "btn-primary" : "btn-quiet"}`}
+              >
+                {l}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+
       {!plan && (
         <button
           onClick={submit}
@@ -242,23 +283,35 @@ export default function CheckInPage() {
           )}
 
           <h3 className="eyebrow mt-5 text-mute">Today</h3>
-          <ul className="mt-1 divide-y divide-paper">
-            {plan.exercises.map((e) => (
-              <li key={e.id} className="flex items-start justify-between gap-3 py-2 text-sm">
-                <span className="min-w-0 text-ink">✓ {e.name}</span>
-                <span className="min-w-0 max-w-[55%] text-right text-mute">{e.dose}</span>
-              </li>
-            ))}
-            {plan.removed.map((e) => (
-              <li key={e.id} className="flex justify-between py-2 text-sm text-mute line-through">
-                <span>{e.name}</span>
-                <span>{e.dose}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-4">
-            <QuickPlan key={plan.decision} exercises={plan.exercises} />
-          </div>
+          {plan.exercises.length === 0 ? (
+            <>
+              <p className="h-display mt-2 text-2xl">Rest day today</p>
+              <p className="mt-2 text-sm leading-relaxed text-mute">
+                Nothing on the plan — a short walk and icing are plenty. Mention anything new to your physio.
+              </p>
+            </>
+          ) : (
+            <>
+              <ul className="mt-1 divide-y divide-paper">
+                {plan.exercises.map((e) => (
+                  <li key={e.id} className="flex items-start justify-between gap-3 py-2 text-sm">
+                    <span className="min-w-0 text-ink">✓ {e.name}</span>
+                    <span className="min-w-0 max-w-[55%] text-right text-mute">{e.dose}</span>
+                  </li>
+                ))}
+                {plan.removed.map((e) => (
+                  <li key={e.id} className="flex justify-between py-2 text-sm text-mute line-through">
+                    <span>{e.name}</span>
+                    <span>{e.dose}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-4">
+                <QuickPlan key={plan.decision} exercises={plan.exercises} />
+              </div>
+            </>
+          )}
+          <Cautions isSample={isSample} cautions={cautions} />
           <p className="note mt-4">
             Observations to discuss with your physio or surgeon. Not a diagnosis or a prescription.
           </p>
