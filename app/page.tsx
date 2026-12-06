@@ -6,11 +6,17 @@ import RomChart from "@/components/RomChart";
 import ActivityWidget from "@/components/ActivityWidget";
 import ShareProgress from "@/components/ShareProgress";
 import TodayPlan from "@/components/TodayPlan";
+import Cautions from "@/components/Cautions";
 import { useActivePatient } from "@/lib/useActivePatient";
+import { cautionsFor, phaseForWeek } from "@/lib/protocol";
 
 export default function Home() {
   const { data: patient, isSample } = useActivePatient();
   const { profile, sessions, todayPlan, week } = patient;
+  const cautions = cautionsFor(phaseForWeek(profile.weeksPostOp), {
+    graft: profile.graft,
+    meniscusRepair: profile.meniscusRepair,
+  });
   const first = sessions[0];
   const last = sessions[sessions.length - 1];
   const gain = last.flexionDeg - first.flexionDeg;
@@ -74,8 +80,18 @@ export default function Home() {
 
       <section className="card mt-4">
         <h2 className="eyebrow text-mute">Today&apos;s planned workout</h2>
-        <TodayPlan planned={todayPlan} />
+        {todayPlan.length === 0 ? (
+          <>
+            <p className="h-display mt-2 text-2xl">Rest day today</p>
+            <p className="mt-2 text-sm leading-relaxed text-mute">
+              Nothing on the plan — a short walk and icing are plenty. Mention anything new to your physio.
+            </p>
+          </>
+        ) : (
+          <TodayPlan planned={todayPlan} />
+        )}
       </section>
+      <Cautions isSample={isSample} cautions={cautions} />
       <DemoLink href="/notes" className="btn btn-quiet mt-3">
         📋 Add my physio&apos;s advice
       </DemoLink>
