@@ -7,6 +7,7 @@ import { applyNotes } from "@/lib/notes";
 import QuickPlan from "@/components/QuickPlan";
 import VoiceInput from "@/components/VoiceInput";
 import { useActivePatient } from "@/lib/useActivePatient";
+import { appendCheckIn, lastSession, refreshHistorySnapshots, syntheticYesterday, todayISO } from "@/lib/history";
 import { checkRedFlags, decidePlan } from "@/lib/rules";
 import type { DailyPlan, RedFlagResult, Swelling } from "@/lib/types";
 
@@ -14,7 +15,7 @@ const EXAMPLE = "Kal squats badhaye the, aaj knee thoda swollen aur stairs pe kh
 const noop = () => () => {};
 
 export default function CheckInPage() {
-  const { data: patient } = useActivePatient();
+  const { data: patient, isSample, profile } = useActivePatient();
   const demo = useSyncExternalStore(noop, isDemo, () => false);
   const audit = useSyncExternalStore(noop, loadAudit, () => null);
   const notes = useSyncExternalStore(noop, loadNotes, () => null);
@@ -27,7 +28,11 @@ export default function CheckInPage() {
   const planRef = useRef<HTMLElement>(null);
   const reqId = useRef(0); // ignore late explanations after the user edits the check-in
 
-  const yesterday = patient.sessions[patient.sessions.length - 1];
+  // The sample keeps its seeded yesterday. A real profile sees its last real
+  // session, or a synthetic no-load day when nothing is recorded yet.
+  const yesterday = isSample
+    ? patient.sessions[patient.sessions.length - 1]
+    : (lastSession(patient.sessions) ?? syntheticYesterday());
   const q = demo ? "?demo=1" : "";
   const base = useMemo(
     () => (notes ? applyNotes(patient.todayPlan, notes.instructions) : { exercises: patient.todayPlan, changes: [] }),
@@ -53,6 +58,18 @@ export default function CheckInPage() {
     // 2. Fixed rule decides the plan.
     const p = decidePlan(yesterday, { text, swelling }, audit, base.exercises);
     setPlan(p);
+    // Real profiles keep every check-in and its decision; the sample keeps nothing.
+    if (!isSample && profile) {
+      const store = typeof localStorage === "undefined" ? null : localStorage;
+      appendCheckIn(store, profile.id, {
+        date: todayISO(),
+        text: text.trim(),
+        swelling,
+        decision: p.decision,
+        reasons: p.reasons,
+      });
+      refreshHistorySnapshots(store);
+    }
     setTimeout(() => planRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
     // 3. The model only explains it, in the patient's language.
     const id = ++reqId.current;

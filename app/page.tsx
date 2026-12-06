@@ -6,14 +6,16 @@ import RomChart from "@/components/RomChart";
 import ActivityWidget from "@/components/ActivityWidget";
 import ShareProgress from "@/components/ShareProgress";
 import TodayPlan from "@/components/TodayPlan";
+import { firstSession, lastSession } from "@/lib/history";
 import { useActivePatient } from "@/lib/useActivePatient";
 
 export default function Home() {
   const { data: patient, isSample } = useActivePatient();
   const { profile, sessions, todayPlan, week } = patient;
-  const first = sessions[0];
-  const last = sessions[sessions.length - 1];
-  const gain = last.flexionDeg - first.flexionDeg;
+  // Real profiles start with zero sessions; every access below is guarded.
+  const first = firstSession(sessions);
+  const last = lastSession(sessions);
+  const gain = first && last ? last.flexionDeg - first.flexionDeg : 0;
 
   return (
     <main className="mx-auto w-full max-w-md flex-1 px-4 py-4">
@@ -31,15 +33,28 @@ export default function Home() {
           </div>
           <div className="min-w-0 rounded-2xl bg-ink-soft p-3">
             <p className="eyebrow text-white/60">Knee bend</p>
-            <p className="stat-num mt-2 text-3xl">{last.flexionDeg}°</p>
-            <p className="mt-1 text-[11px] font-semibold leading-tight text-volt">+{gain}° since {new Date(first.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "UTC" })}</p>
+            {first && last ? (
+              <>
+                <p className="stat-num mt-2 text-3xl">{last.flexionDeg}°</p>
+                <p className="mt-1 text-[11px] font-semibold leading-tight text-volt">{first.date === last.date ? "First measurement" : `+${gain}° since ${new Date(first.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "UTC" })}`}</p>
+              </>
+            ) : (
+              <>
+                <p className="stat-num mt-2 text-3xl">—</p>
+                <p className="mt-1 text-[11px] font-semibold leading-tight text-volt">First photo starts your chart</p>
+              </>
+            )}
           </div>
           <div className="min-w-0 rounded-2xl bg-ink-soft p-3">
             <p className="eyebrow text-white/60">Pain</p>
-            <p className="stat-num mt-2 text-3xl">{last.pain}/10</p>
+            <p className="stat-num mt-2 text-3xl">{last ? `${last.pain}/10` : "—"}</p>
           </div>
         </div>
-        <p className="mt-3 text-xs text-white/70">{last.extensionDeg === 0 ? "Fully straight" : `Lacking ${last.extensionDeg}° of full straightening`} · pain yesterday {last.pain}/10</p>
+        {last ? (
+          <p className="mt-3 text-xs text-white/70">{last.extensionDeg === 0 ? "Fully straight" : `Lacking ${last.extensionDeg}° of full straightening`} · pain yesterday {last.pain}/10</p>
+        ) : (
+          <p className="mt-3 text-xs text-white/70">Your knee bend and pain will show here after your first measurement.</p>
+        )}
       </header>
 
       {isSample ? (
@@ -60,13 +75,13 @@ export default function Home() {
           <h2 className="eyebrow text-mute">Knee bend (flexion)</h2>
           <span className="text-xs text-mute">last 3 weeks</span>
         </div>
-        <RomChart sessions={sessions} />
+        <RomChart sessions={sessions} hideToday={!isSample} />
         <DemoLink href="/progress" className="btn btn-quiet mt-3">
           🗺 My recovery journey
         </DemoLink>
       </section>
 
-      {last.note && (
+      {last?.note && (
         <p className="mt-4 rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-900">
           <span className="font-semibold">Yesterday:</span> {last.note}
         </p>
