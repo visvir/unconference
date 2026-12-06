@@ -14,13 +14,25 @@ function Dot(props: { cx?: number; cy?: number; payload?: Pt }) {
   return <circle cx={cx} cy={cy} r={today ? 5 : 3} fill={today ? "#ff5a36" : "#0f1115"} stroke="none" />;
 }
 
-export default function RomChart({ sessions }: { sessions: Session[] }) {
-  const today = useSyncExternalStore(() => () => {}, loadRom, () => null);
+export default function RomChart({ sessions, hideToday = false }: { sessions: Session[]; hideToday?: boolean }) {
+  const flowToday = useSyncExternalStore(() => () => {}, loadRom, () => null);
+  // Real profiles chart their stored sessions, so the one-tab "Today" point
+  // would double-count the measurement just saved; the sample keeps it.
+  const today = hideToday ? null : flowToday;
   const data: Pt[] = sessions.map((s) => ({
     date: new Date(s.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "UTC" }),
     flexion: s.flexionDeg,
   }));
   if (today !== null) data.push({ date: "Today", flexion: today, today: true });
+  if (data.length === 0) {
+    return (
+      <div className="flex h-44 w-full flex-col items-center justify-center rounded-2xl bg-paper px-6 text-center">
+        <p className="text-3xl">📐</p>
+        <p className="mt-2 text-sm font-semibold text-ink">No measurements yet</p>
+        <p className="mt-1 text-sm text-mute">Take a side-on photo of your knee bend and your chart starts here.</p>
+      </div>
+    );
+  }
   return (
     <div className="h-44 w-full">
       <ResponsiveContainer width="100%" height="100%">

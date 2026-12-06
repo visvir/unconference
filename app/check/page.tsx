@@ -1,12 +1,13 @@
 "use client";
 
 import DemoLink from "@/components/DemoLink";
+import { lastSession } from "@/lib/history";
 import { useActivePatient } from "@/lib/useActivePatient";
 
 // Hub for everything that measures progress. New tests (hop, jump) slot in here as rehab advances.
 export default function CheckProgress() {
   const { data: patient } = useActivePatient();
-  const last = patient.sessions[patient.sessions.length - 1];
+  const last = lastSession(patient.sessions);
   const card = "card block";
   return (
     <main className="mx-auto w-full max-w-md flex-1 px-4 py-6">
@@ -31,7 +32,7 @@ export default function CheckProgress() {
 
         <DemoLink href="/rom" className={card}>
           <p className="text-base font-bold text-ink">📐 Knee bend (range of motion)</p>
-          <p className="mt-1 text-sm text-mute">One side-on photo gives an estimate of how far the knee bends. Last recorded: {last.flexionDeg}°.</p>
+          <p className="mt-1 text-sm text-mute">One side-on photo gives an estimate of how far the knee bends. {last ? `Last recorded: ${last.flexionDeg}°.` : "No measurement yet — your first photo starts the chart."}</p>
           <p className="mt-3"><span className="chip chip-volt">Start →</span></p>
         </DemoLink>
 

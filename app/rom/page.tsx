@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { isDemo, ROM_SAMPLE, saveRom } from "@/lib/flow";
+import { appendSession, refreshHistorySnapshots, sessionFromRom } from "@/lib/history";
 import { useActivePatient } from "@/lib/useActivePatient";
 import type { RomResult } from "@/lib/rom";
 
@@ -28,7 +29,7 @@ async function downsize(src: string): Promise<string> {
 }
 
 export default function RomPage() {
-  const { data: patient } = useActivePatient();
+  const { data: patient, isSample, profile } = useActivePatient();
   const leg = patient.profile.surgicalLeg;
   const demo = useSyncExternalStore(() => () => {}, isDemo, () => false);
   const [src, setSrc] = useState<string | null>(null);
@@ -143,10 +144,14 @@ export default function RomPage() {
             Estimate from one photo, about ±10°. Confidence: {rom.confidence}.
           </p>
           <p className="mt-3 text-sm">{rom.observation}</p>
-          {last !== undefined && <p className="mt-2 text-sm text-mute">Last recorded: {last}°</p>}
+          {last !== undefined ? (
+            <p className="mt-2 text-sm text-mute">Last recorded: {last}°</p>
+          ) : (
+            <p className="mt-2 text-sm text-mute">Your first measurement — it starts your chart.</p>
+          )}
           {added ? (
             <div className="card-volt mt-4 text-sm font-semibold">
-              Added. It shows as Today on your chart.
+              {isSample ? "Added. It shows as Today on your chart." : "Added. It shows on your chart."}
               <Link href={`/checkin${q}`} className="btn btn-primary mt-3">
                 Next: daily check-in → today&apos;s plan
               </Link>
@@ -155,7 +160,15 @@ export default function RomPage() {
           ) : (
             <button
               onClick={() => {
-                saveRom(rom.flexionDeg);
+                // Sessions grow only from ROM: real profiles append a stored
+                // session, the sample keeps its one-tab "Today" point.
+                if (!isSample && profile) {
+                  const store = typeof localStorage === "undefined" ? null : localStorage;
+                  appendSession(store, profile.id, sessionFromRom(rom.flexionDeg));
+                  refreshHistorySnapshots(store);
+                } else {
+                  saveRom(rom.flexionDeg);
+                }
                 setAdded(true);
               }}
               className="btn btn-primary mt-4 w-full"
