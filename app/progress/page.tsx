@@ -1,14 +1,15 @@
+"use client";
+
 import DemoLink from "@/components/DemoLink";
 import RomChart from "@/components/RomChart";
 import ShareProgress from "@/components/ShareProgress";
-import { patient } from "@/lib/patient";
+import { useActivePatient } from "@/lib/useActivePatient";
 import { currentPhase } from "@/lib/summary";
-
-export const metadata = { title: "My recovery" };
 
 const fmt = (d: string) => new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "UTC" });
 
 export default function ProgressPage() {
+  const { data: patient } = useActivePatient();
   const { profile, sessions, phases = [] } = patient;
   const current = currentPhase(patient);
   const curIdx = current ? phases.indexOf(current) : -1;
@@ -53,6 +54,16 @@ export default function ProgressPage() {
                       <li key={g}>{g}</li>
                     ))}
                   </ul>
+                )}
+                {isCur && ph.criteria && ph.criteria.length > 0 && (
+                  <>
+                    <p className="mt-3 text-xs font-bold uppercase tracking-wide text-volt">To move on</p>
+                    <ul className="mt-1 list-disc pl-5 text-sm text-white">
+                      {ph.criteria.map((c) => (
+                        <li key={c}>{c}</li>
+                      ))}
+                    </ul>
+                  </>
                 )}
               </li>
             );

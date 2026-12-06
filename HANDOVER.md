@@ -5,10 +5,10 @@
 - **Live:** https://unconference-ruby.vercel.app (demo mode: `?demo=1`). The repository is public.
 - **Result:** first prize at the Speedrun: Buildathon powered by Anthropic, Builders’ Day, Product
   (Un)Conference ’26, Bengaluru, 22 November 2026, among 100+ builders.
-- **Checks:** 223 unit checks across six test files and 60 end-to-end checks against production.
+- **Checks:** 300 unit checks across eight test files and 60 end-to-end checks against production.
 - **Built and working:** squat form check, live squat coach (beta), knee bend from a photo, daily check-in
   (typed or voice), warning-sign check, today's plan, physio's advice, 10-minute plan, My recovery, sharing
-  with the physio, Activity card (sample data).
+  with the physio, Activity card (sample data), local profiles, protocol-based plans (v1, doses provisional).
 - **Samples:** two stock squat clips ("Wrong angle", "Clean squat"), one knee-bend photo and one fictional
   physio note. See [`public/samples/CREDITS.md`](public/samples/CREDITS.md).
 
@@ -63,8 +63,12 @@ Removal needs `--confirm-name`. A redeploy is needed after every change.
 
 ## Known limits
 
-- **Seeded:** the patient, his history, the weekly sessions strip, the rehab phases and the names of the
-  surgeon and physio. No login and no database.
+- **Seeded:** the sample patient (Arjun), his history, the weekly sessions strip, the rehab phases and
+  the names of the surgeon and physio. Users can create their own local profile, stored only in the
+  browser; real profiles train from protocol v1 but still see seeded session history. No server login
+  and no database yet.
+- **Protocol v1 doses are provisional** until the physio confirms them (review copy: `docs/PROTOCOL_REVIEW.md`).
+  Not for real patients yet.
 - **Sample data:** the Activity card. The Google Health sign-in on `google-health` connected, but the test
   account had no activity in Google's cloud, so it is not live.
 - **Not validated:** the squat scores, the knee-bend estimate and the live-coach thresholds have not been
@@ -76,6 +80,11 @@ Removal needs `--confirm-name`. A redeploy is needed after every change.
 
 ## Open housekeeping
 
+- **Demo freeze incomplete (Dec 2026).** The `demo-freeze` branch and tag are pushed as a restore point,
+  but the Vercel production-branch flip could not be applied: the project's settings page returns 404
+  ("This page doesn't exist") on this account, possibly plan-related. Consequence: pushes to `main`
+  still auto-deploy to production. Do NOT push `main` until the replacement strategy is decided; when in
+  doubt, restore production from `demo-freeze`.
 - Purge old git history of the removed media and names. This rewrites history and needs a force-push.
 - Delete old Vercel deployments. They are private behind a Vercel login.
 - Set a spend limit in the Anthropic Console.

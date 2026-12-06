@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { PoseLandmarker } from "@mediapipe/tasks-vision"; // type-only: erased at build, keeps prerender safe
 import { isDemo } from "@/lib/flow";
-import { patient } from "@/lib/patient";
+import { useActivePatient } from "@/lib/useActivePatient";
 import {
   assess, smooth, RepCounter, type Landmarks, type Level,
   L_SHOULDER, R_SHOULDER, L_HIP, R_HIP, L_KNEE, R_KNEE, L_ANKLE, R_ANKLE,
@@ -38,6 +38,7 @@ const BONES: [number, number][] = [
 ];
 
 export default function LivePage() {
+  const { data: patient } = useActivePatient();
   const leg = patient.profile.surgicalLeg;
   const demo = useSyncExternalStore(() => () => {}, isDemo, () => false);
   const q = demo ? "?demo=1" : "";

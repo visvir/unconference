@@ -56,6 +56,7 @@ rule are ordinary TypeScript with unit tests, and every plan shows the reasons b
 | **Today's plan** | Normal day or lighter day, with the reasons listed | Rule; Claude Sonnet 5.5 writes the explanation |
 | **Physio's advice** | Paste the physio's message or upload their PDF; each instruction is shown in the physio's own words and applied to the plan. The safety rule still wins | Claude Sonnet 5.5 extracts; code applies |
 | **Only 10 minutes today?** | A short version of the plan, most protective exercises first | Rule |
+| **Protocol plans** (local profiles) | Phase-based daily plans from protocol v1, phase set by weeks since surgery; doses provisional, physio review pending | Rule |
 | **My recovery** | The five phases of ACL rehab with "you are here", plus past sessions | Seeded data |
 | **Share with my physio** | A progress summary, ready to send from the patient's own WhatsApp or Gmail | Built by code; the app sends nothing itself |
 | **Activity** | Steps, active minutes, sleep and a note when a big day adds load to the knee | Sample data (see below) |
@@ -85,8 +86,8 @@ camera (live coach)                   never leaves the browser                  
 
 ## Quality and safety
 
-- **223 unit checks** across six test files (`npm test`): plan decisions, warning-sign phrases in English and
-  Hinglish with false-alarm controls, pose logic, share links, the access lock.
+- **300 unit checks** across eight test files (`npm test`): plan decisions, warning-sign phrases in English and
+  Hinglish with false-alarm controls, pose logic, share links, the access lock, local profiles, protocol.
 - **60 end-to-end checks** against the deployed site (`evals/run.sh`): pages, response contracts, bad input,
   locked routes and security headers.
 - **Test first for every bug.** Each fix started as a failing test.
@@ -99,8 +100,9 @@ camera (live coach)                   never leaves the browser                  
 
 This is a hackathon prototype, not a medical product.
 
-- **Seeded:** the patient ("Arjun"), his history, the weekly sessions strip, the rehab phases, and the names
-  of the surgeon and physio. There is no login and no database.
+- **Seeded:** the sample patient ("Arjun"), his history, the weekly sessions strip, the rehab phases, and
+  the names of the surgeon and physio. Users can create their own profile instead, stored only in the
+  browser. There is no server login and no database yet.
 - **Sample data:** the Activity card. A real Google Health sign-in was built on the `google-health` branch and
   tried once; it connected, but the test account had no activity stored in Google's cloud, so it is not live.
 - **Samples:** two stock squat clips from Pexels and a fictional physio note

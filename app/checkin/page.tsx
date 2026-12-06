@@ -6,7 +6,7 @@ import { isDemo, loadAudit, loadNotes } from "@/lib/flow";
 import { applyNotes } from "@/lib/notes";
 import QuickPlan from "@/components/QuickPlan";
 import VoiceInput from "@/components/VoiceInput";
-import { patient } from "@/lib/patient";
+import { useActivePatient } from "@/lib/useActivePatient";
 import { checkRedFlags, decidePlan } from "@/lib/rules";
 import type { DailyPlan, RedFlagResult, Swelling } from "@/lib/types";
 
@@ -14,6 +14,7 @@ const EXAMPLE = "Kal squats badhaye the, aaj knee thoda swollen aur stairs pe kh
 const noop = () => () => {};
 
 export default function CheckInPage() {
+  const { data: patient } = useActivePatient();
   const demo = useSyncExternalStore(noop, isDemo, () => false);
   const audit = useSyncExternalStore(noop, loadAudit, () => null);
   const notes = useSyncExternalStore(noop, loadNotes, () => null);
@@ -30,7 +31,7 @@ export default function CheckInPage() {
   const q = demo ? "?demo=1" : "";
   const base = useMemo(
     () => (notes ? applyNotes(patient.todayPlan, notes.instructions) : { exercises: patient.todayPlan, changes: [] }),
-    [notes],
+    [notes, patient.todayPlan], // todayPlan is the seeded array: same reference every render
   );
   const maxSev = useMemo(
     () => (audit?.video_usable ? Math.max(0, ...audit.findings.map((f) => f.severity)) : null),

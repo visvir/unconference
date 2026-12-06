@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "source": "Derived from the MGH Sports Medicine Rehabilitation Protocol for ACL Reconstruction (rev Jan 2018), expressed in our own words. Exercise doses are provisional defaults and must be confirmed by the physio before real patients use them.",
+  "dosesProvisional": true,
+  "phases": [
+    {
+      "id": "m1_immediate",
+      "label": "Protect and settle",
+      "weeks": "Weeks 0–2",
+      "fromWeek": 0,
+      "toWeek": 3,
+      "goals": ["Protect the graft", "Swelling down, pain manageable", "Knee fully straight", "Quads switching on again"],
+      "exercises": [
+        { "id": "m1_ankle_pumps", "name": "Ankle pumps", "dose": "2 × 20, several times a day", "kind": "protective", "minutes": 3, "priority": 1 },
+        { "id": "m1_heel_slides", "name": "Heel slides with towel", "dose": "2 × 15", "kind": "protective", "minutes": 4, "priority": 2 },
+        { "id": "m1_quad_sets", "name": "Quad sets", "dose": "3 × 10, 5 s hold", "kind": "protective", "minutes": 4, "priority": 1 },
+        { "id": "m1_slr", "name": "Straight-leg raises", "dose": "3 × 12", "kind": "protective", "minutes": 4, "priority": 2 },
+        { "id": "m1_heel_prop", "name": "Heel prop (knee hangs straight)", "dose": "3 × 5 min", "kind": "protective", "minutes": 5, "priority": 1 },
+        { "id": "m1_prone_hang", "name": "Prone hang", "dose": "3 × 5 min", "kind": "protective", "minutes": 5, "priority": 3 },
+        { "id": "m1_seated_flexion", "name": "Seated assisted knee bends", "dose": "2 × 15", "kind": "protective", "minutes": 3, "priority": 3 },
+        { "id": "m1_hip_abd", "name": "Lying hip abduction", "dose": "2 × 15 each side", "kind": "protective", "minutes": 4, "priority": 4 },
+        { "id": "m1_calf_raise", "name": "Calf raises (supported)", "dose": "2 × 15", "kind": "protective", "minutes": 3, "priority": 5 },
+        { "id": "m1_gastroc", "name": "Standing calf stretch", "dose": "2 × 30 s each leg", "kind": "protective", "minutes": 3, "priority": 5 },
+        { "id": "m1_soleus", "name": "Soleus stretch (knee bent)", "dose": "2 × 30 s each leg", "kind": "protective", "minutes": 3, "priority": 6 },
+        { "id": "m1_iso", "name": "Seated knee holds (90° and 60°)", "dose": "5 × 10 s each angle", "kind": "protective", "minutes": 4, "priority": 4 },
+        { "id": "m1_ice", "name": "Ice + compression + elevation", "dose": "15 min, several times a day", "kind": "recovery", "minutes": 15, "priority": 9 }
+      ],
+      "criteria": [
+        "Knee reaches fully straight (0°)",
+        "Quad contraction pulls the kneecap up, with full active straightening",
+        "Straight-leg raise with no lag (knee stays straight as you lift)"
+      ],
+      "cautions": [
+        { "text": "Brace locked + crutches at first; drop crutches only if pain does not rise. Brace comes off once you can do a straight-leg raise with no lag, and fully after 6 weeks with surgeon approval and good quad control.", "when": "all" },
+        { "text": "Hamstring or donor graft: stay partial weight-bearing with crutches for 6 weeks unless your surgeon says otherwise.", "when": "hamstring" },
+        { "text": "Hamstring or donor graft: stay partial weight-bearing with crutches for 6 weeks unless your surgeon says otherwise.", "when": "allograft" },
+        { "text": "Meniscus repair: follow the more conservative limits for bending, weight-bearing and progression.", "when": "meniscus" },
+        { "text": "Skip straight-leg raises if your knee sags when you lift (extension lag).", "when": "all" },
+        { "text": "Stairs: lead with the non-operated leg going up; lead with crutches and the operated leg going down.", "when": "all" }
+      ]
+    },
+    {
+      "id": "m2_intermediate",
+      "label": "Get moving",
+      "weeks": "Weeks 3–5",
+      "fromWeek": 3,
+      "toWeek": 6,
+      "goals": ["Keep protecting the graft", "Full straightening, full bend", "Walk normally again"],
+      "exercises": [
+        { "id": "m2_bike", "name": "Stationary bike, easy", "dose": "10 min", "kind": "protective", "minutes": 10, "priority": 2 },
+        { "id": "m2_quad_sets", "name": "Quad sets", "dose": "3 × 10, 5 s hold", "kind": "protective", "minutes": 3, "priority": 1 },
+        { "id": "m2_slr", "name": "Straight-leg raises", "dose": "3 × 12", "kind": "protective", "minutes": 4, "priority": 2 },
+        { "id": "m2_mini_squat", "name": "Mini squats (0–60°)", "dose": "3 × 10", "kind": "loading", "minutes": 5, "priority": 3 },
+        { "id": "m2_wall_slide", "name": "Wall slides", "dose": "3 × 10", "kind": "loading", "minutes": 5, "priority": 4 },
+        { "id": "m2_step_up", "name": "Step ups", "dose": "2 × 10 each leg", "kind": "loading", "minutes": 5, "priority": 3 },
+        { "id": "m2_step_march", "name": "Step ups with march", "dose": "2 × 10", "kind": "loading", "minutes": 4, "priority": 5 },
+        { "id": "m2_prone_curl", "name": "Prone hamstring curls (no weight)", "dose": "2 × 12", "kind": "protective", "minutes": 4, "priority": 4 },
+        { "id": "m2_bridge", "name": "Bridges", "dose": "3 × 12", "kind": "protective", "minutes": 4, "priority": 3 },
+        { "id": "m2_hip_er", "name": "Side-lying hip rotation", "dose": "2 × 12 each side", "kind": "protective", "minutes": 4, "priority": 5 },
+        { "id": "m2_sl_balance", "name": "Single-leg standing balance", "dose": "3 × 30 s each leg", "kind": "protective", "minutes": 4, "priority": 4 },
+        { "id": "m2_step_over", "name": "Lateral step-overs", "dose": "2 × 10", "kind": "loading", "minutes": 4, "priority": 6 },
+        { "id": "m2_quad_stretch", "name": "Quad stretch (standing or prone)", "dose": "2 × 30 s each leg", "kind": "protective", "minutes": 3, "priority": 6 },
+        { "id": "m2_hip_flexor", "name": "Kneeling hip flexor stretch", "dose": "2 × 30 s each side", "kind": "protective", "minutes": 3, "priority": 6 },
+        { "id": "m2_ice", "name": "Ice + elevation if swollen", "dose": "15 min as needed", "kind": "recovery", "minutes": 15, "priority": 9 }
+      ],
+      "criteria": [
+        "No swelling",
+        "Bend within 10° of the other knee",
+        "Straightening equal to the other knee"
+      ],
+      "cautions": [
+        { "text": "Meniscus repair: follow the more conservative limits for bending, weight-bearing and progression.", "when": "meniscus" }
+      ]
+    },
+    {
+      "id": "m3_late",
+      "label": "Build strength",
+      "weeks": "Weeks 6–8",
+      "fromWeek": 6,
+      "toWeek": 9,
+      "goals": ["Keep full movement", "Strengthen safely", "Move well: no pain or swelling after sessions"],
+      "exercises": [
+        { "id": "m3_cardio", "name": "Bike, elliptical or pool session", "dose": "15–20 min, easy", "kind": "protective", "minutes": 15, "priority": 2 },
+        { "id": "m3_squat_chair", "name": "Squats to a chair", "dose": "3 × 10", "kind": "loading", "minutes": 6, "priority": 1 },
+        { "id": "m3_step_up", "name": "Step ups", "dose": "3 × 10 each leg", "kind": "loading", "minutes": 5, "priority": 2 },
+        { "id": "m3_lat_step", "name": "Lateral step ups and step downs", "dose": "2 × 10 each side", "kind": "loading", "minutes": 5, "priority": 3 },
+        { "id": "m3_sl_squat", "name": "Single-leg squats (supported → free)", "dose": "2 × 8 each leg", "kind": "loading", "minutes": 5, "priority": 3 },
+        { "id": "m3_wall_sl", "name": "Single-leg wall slides", "dose": "2 × 8 each leg", "kind": "loading", "minutes": 5, "priority": 4 },
+        { "id": "m3_lat_lunge", "name": "Lateral lunges", "dose": "2 × 8 each side", "kind": "loading", "minutes": 5, "priority": 4 },
+        { "id": "m3_rdl", "name": "Romanian deadlifts (light)", "dose": "3 × 10", "kind": "loading", "minutes": 5, "priority": 5 },
+        { "id": "m3_bridge_sl", "name": "Single-leg bridges", "dose": "3 × 8 each side", "kind": "protective", "minutes": 4, "priority": 3 },
+        { "id": "m3_hip_ext", "name": "Standing hip extension", "dose": "2 × 12 each leg", "kind": "protective", "minutes": 4, "priority": 5 },
+        { "id": "m3_calf", "name": "Seated calf raises", "dose": "3 × 15", "kind": "protective", "minutes": 4, "priority": 6 },
+        { "id": "m3_leg_press", "name": "Leg press (gym)", "dose": "3 × 12, light", "kind": "loading", "minutes": 8, "priority": 6 },
+        { "id": "m3_hs_curl", "name": "Seated hamstring curl (gym, light)", "dose": "3 × 12", "kind": "loading", "minutes": 6, "priority": 7, "limits": { "minWeek": 12, "grafts": ["hamstring"] } },
+        { "id": "m3_ice", "name": "Ice + elevation if swollen", "dose": "15 min as needed", "kind": "recovery", "minutes": 15, "priority": 9 }
+      ],
+      "criteria": [
+        "No swelling or pain after exercise",
+        "Normal walking",
+        "Bend and straightening equal to the other knee"
+      ],
+      "cautions": [
+        { "text": "Hamstring graft: no resisted hamstring strengthening until week 12.", "when": "hamstring" },
+        { "text": "Meniscus repair: follow the more conservative limits for bending, weight-bearing and progression.", "when": "meniscus" },
+        { "text": "Avoid anything that causes pain at the graft donor site.", "when": "all" }
+      ]
+    },
+    {
+      "id": "m4_transitional",
+      "label": "Move athletically",
+      "weeks": "Weeks 9–12",
+      "fromWeek": 9,
+      "toWeek": 12,
+      "goals": ["Keep full movement and strength", "Start straight-line athletic drills", "No swelling, no instability"],
+      "exercises": [
+        { "id": "m4_squat", "name": "Bodyweight squats", "dose": "3 × 10", "kind": "loading", "minutes": 6, "priority": 1 },
+        { "id": "m4_sl_squat", "name": "Single-leg squats", "dose": "3 × 10 each leg", "kind": "loading", "minutes": 6, "priority": 1 },
+        { "id": "m4_step_up", "name": "Step ups with march", "dose": "3 × 10", "kind": "loading", "minutes": 5, "priority": 2 },
+        { "id": "m4_lat_lunge", "name": "Lateral lunges", "dose": "3 × 8 each side", "kind": "loading", "minutes": 5, "priority": 3 },
+        { "id": "m4_rdl", "name": "Romanian deadlifts", "dose": "3 × 10", "kind": "loading", "minutes": 5, "priority": 3 },
+        { "id": "m4_sagittal", "name": "Straight-line sport drills (easy)", "dose": "10 min", "kind": "loading", "minutes": 10, "priority": 4 },
+        { "id": "m4_hops", "name": "Double-leg hops in place (gentle → springy)", "dose": "3 × 15 s", "kind": "loading", "minutes": 5, "priority": 5 },
+        { "id": "m4_bridge_sl", "name": "Single-leg bridges", "dose": "3 × 10 each side", "kind": "protective", "minutes": 4, "priority": 2 },
+        { "id": "m4_bike", "name": "Bike or elliptical", "dose": "15 min", "kind": "protective", "minutes": 15, "priority": 4 },
+        { "id": "m4_ice", "name": "Ice + elevation if swollen", "dose": "15 min as needed", "kind": "recovery", "minutes": 15, "priority": 9 }
+      ],
+      "criteria": [
+        "No episodes of the knee giving way",
+        "10 single-leg squats with good form, bending past 60°",
+        "Controlled landing from a small jump"
+      ],
+      "cautions": [
+        { "text": "No hop testing before week 12, and only with your physio.", "when": "all" },
+        { "text": "Avoid anything that causes pain at the graft donor site.", "when": "all" }
+      ]
+    },
+    {
+      "id": "m5_running",
+      "label": "Run and land",
+      "weeks": "Months 3–5",
+      "fromWeek": 12,
+      "toWeek": 26,
+      "goals": ["Return to running without pain or swelling", "Jump and land with control", "Build agility on a stable knee"],
+      "exercises": [
+        { "id": "m5_walkjog", "name": "Walk–jog intervals", "dose": "20–30 min incl. warm-up and cool-down", "kind": "loading", "minutes": 25, "priority": 1 },
+        { "id": "m5_easy_run", "name": "Easy continuous run", "dose": "20–40 min, soft surface", "kind": "loading", "minutes": 30, "priority": 2 },
+        { "id": "m5_agility", "name": "Agility session (shuttle, ladder, figure-8)", "dose": "15 min", "kind": "loading", "minutes": 15, "priority": 3 },
+        { "id": "m5_plyo", "name": "Jump and landing session", "dose": "3 × 6 quality jumps", "kind": "loading", "minutes": 12, "priority": 3 },
+        { "id": "m5_sl_squat", "name": "Single-leg squats", "dose": "3 × 10 each leg", "kind": "loading", "minutes": 6, "priority": 2 },
+        { "id": "m5_rdl", "name": "Romanian deadlifts", "dose": "3 × 10", "kind": "loading", "minutes": 5, "priority": 4 },
+        { "id": "m5_bridge_sl", "name": "Single-leg bridges", "dose": "3 × 10 each side", "kind": "protective", "minutes": 4, "priority": 4 },
+        { "id": "m5_ice", "name": "Ice + elevation if swollen", "dose": "15 min as needed", "kind": "recovery", "minutes": 15, "priority": 9 }
+      ],
+      "criteria": [
+        "Surgeon clearance plus all checks below",
+        "Jog and run with no pain or swelling during or after",
+        "Strength and hop tests at 90% of the other leg or better"
+      ],
+      "cautions": [
+        { "text": "Only progress running if there is no pain or swelling during or after. Raise distance first, then pace — never both at once (10% rule).", "when": "all" },
+        { "text": "Wear your functional brace for agility work if one was prescribed.", "when": "all" }
+      ]
+    },
+    {
+      "id": "m6_sport",
+      "label": "Return to sport",
+      "weeks": "Months 6+",
+      "fromWeek": 26,
+      "toWeek": 99,
+      "goals": ["Full multi-direction agility", "Non-contact practice, then full practice, then play"],
+      "exercises": [
+        { "id": "m6_agility", "name": "Multi-direction agility session", "dose": "20 min", "kind": "loading", "minutes": 20, "priority": 1 },
+        { "id": "m6_cutting", "name": "Cutting and pivoting drills (from ~7 months)", "dose": "15 min", "kind": "loading", "minutes": 15, "priority": 2 },
+        { "id": "m6_plyo", "name": "Advanced jump session", "dose": "4 × 6 quality jumps", "kind": "loading", "minutes": 15, "priority": 2 },
+        { "id": "m6_strength", "name": "Full strength session (squat, hinge, single-leg)", "dose": "30 min", "kind": "loading", "minutes": 30, "priority": 3 },
+        { "id": "m6_ice", "name": "Ice + elevation if swollen", "dose": "15 min as needed", "kind": "recovery", "minutes": 15, "priority": 9 }
+      ],
+      "criteria": ["Final stage: keep training, no further criteria"],
+      "cautions": [
+        { "text": "Full clearance needs surgeon sign-off plus strength, hop, KOOS-sports, IKDC and confidence checks.", "when": "all" }
+      ]
+    }
+  ]
+}

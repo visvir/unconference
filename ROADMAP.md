@@ -101,3 +101,18 @@ Next step: a synced Fitbit or Pixel Watch account, or a small Android companion 
 1. **Who is the buyer, the clinic or the patient?** It decides who owns the data and how onboarding works.
 2. **Must the raw video be kept for the physio?** It decides storage cost and how serious a breach would be.
 3. **Does the plan stay automatic, or become a physio-approved suggestion?** It decides the regulatory class and the staffing for escalations.
+
+## 8. Deferred technical bets (decided Dec 2026, revisit later)
+
+- **Formal verification (Lean4): not now, probably never.** The safety logic is ~100 lines of pure
+  booleans and arithmetic already pinned by unit tests; the uncertainty is clinical (are the thresholds
+  right?), which proofs cannot validate. If more rigor is wanted later, the ladder is property-based
+  tests, then decision tables plus eval phrase sets, then model-based transition tests for the protocol
+  engine. Revisit only if a regulator demands proof of a stable, complex rules engine.
+- **Sarvam Prism decision model: real seams, wire later.** Prism (System-One: typed yes/no, choice and
+  score questions with calibrated probabilities, strong in Indian languages) fits *structuring* messy
+  input, never *deciding*: (1) Hinglish check-ins become structured symptoms feeding the deterministic
+  rules; (2) physio-note instruction classification with low-confidence items shown but not applied;
+  (3) low-stakes UX triage. It must not decide plans or red flags: "AI observes, code decides" stays.
+  Revisit when Hinglish gaps appear in evals or Sonnet extraction costs bite; then build a
+  physio-labelled Hinglish eval set first to calibrate thresholds.

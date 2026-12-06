@@ -5,7 +5,7 @@ import { useRef, useState, useSyncExternalStore } from "react";
 import { FINDING_LABELS } from "@/lib/audit";
 import { extractFrames } from "@/lib/frames";
 import { isDemo, SAMPLES, clearAudit, saveAudit } from "@/lib/flow";
-import { patient } from "@/lib/patient";
+import { useActivePatient } from "@/lib/useActivePatient";
 import type { SquatAudit } from "@/lib/types";
 
 type Phase = "pick" | "analysing" | "done" | "error";
@@ -18,6 +18,7 @@ const SEV = [
 ];
 
 export default function AuditPage() {
+  const { data: patient } = useActivePatient();
   const leg = patient.profile.surgicalLeg;
   const demo = useSyncExternalStore(() => () => {}, isDemo, () => false);
   const [src, setSrc] = useState<string | null>(null);

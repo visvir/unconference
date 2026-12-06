@@ -1,8 +1,11 @@
+"use client";
+
 import DemoLink from "@/components/DemoLink";
-import { patient } from "@/lib/patient";
+import { useActivePatient } from "@/lib/useActivePatient";
 
 // Hub for everything that measures progress. New tests (hop, jump) slot in here as rehab advances.
 export default function CheckProgress() {
+  const { data: patient } = useActivePatient();
   const last = patient.sessions[patient.sessions.length - 1];
   const card = "card block";
   return (

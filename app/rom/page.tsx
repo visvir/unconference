@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { isDemo, ROM_SAMPLE, saveRom } from "@/lib/flow";
-import { patient } from "@/lib/patient";
+import { useActivePatient } from "@/lib/useActivePatient";
 import type { RomResult } from "@/lib/rom";
 
 type Phase = "pick" | "analysing" | "done" | "error";
@@ -28,6 +28,7 @@ async function downsize(src: string): Promise<string> {
 }
 
 export default function RomPage() {
+  const { data: patient } = useActivePatient();
   const leg = patient.profile.surgicalLeg;
   const demo = useSyncExternalStore(() => () => {}, isDemo, () => false);
   const [src, setSrc] = useState<string | null>(null);

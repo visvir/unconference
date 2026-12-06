@@ -44,6 +44,7 @@ export interface Phase {
   fromWeek: number;
   toWeek: number;
   goals: string[];
+  criteria?: string[]; // what "done" looks like; protocol phases only, sample has none
 }
 
 export interface PatientData {

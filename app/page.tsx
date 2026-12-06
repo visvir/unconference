@@ -1,12 +1,15 @@
+"use client";
+
 import DemoLink from "@/components/DemoLink";
 import WeekStrip from "@/components/WeekStrip";
 import RomChart from "@/components/RomChart";
 import ActivityWidget from "@/components/ActivityWidget";
 import ShareProgress from "@/components/ShareProgress";
 import TodayPlan from "@/components/TodayPlan";
-import { patient } from "@/lib/patient";
+import { useActivePatient } from "@/lib/useActivePatient";
 
 export default function Home() {
+  const { data: patient, isSample } = useActivePatient();
   const { profile, sessions, todayPlan, week } = patient;
   const first = sessions[0];
   const last = sessions[sessions.length - 1];
@@ -38,6 +41,17 @@ export default function Home() {
         </div>
         <p className="mt-3 text-xs text-white/70">{last.extensionDeg === 0 ? "Fully straight" : `Lacking ${last.extensionDeg}° of full straightening`} · pain yesterday {last.pain}/10</p>
       </header>
+
+      {isSample ? (
+        <div className="card-ghost mt-4 flex items-center justify-between gap-3">
+          <p className="text-sm text-mute">Showing the sample recovery. Yours lives only in this browser.</p>
+          <DemoLink href="/start" className="btn btn-quiet">Make it mine</DemoLink>
+        </div>
+      ) : (
+        <p className="mt-4 text-center text-xs text-mute">
+          Using your details · <DemoLink href="/start" className="link">Switch profile</DemoLink>
+        </p>
+      )}
 
       <div className="mt-4">{week && <WeekStrip week={week} />}</div>
 
