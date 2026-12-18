@@ -44,6 +44,7 @@ Backup: the same link without `?demo=1` (live Claude, owner passcode needed toda
 | 10-minute plan | On the plan card, tap **⏱ Only 10 minutes today?** | "The real reason rehab fails is skipped sessions. I skipped mine when work got busy. A short session beats a skipped one." |
 | My recovery + share | Home, then **My recovery**; scroll to **Share with my physio**; tap **WhatsApp** or **Email my physio**. | "His whole journey, and one tap to send the physio an update from his own WhatsApp or email." |
 | Knee bend from a photo | Home → **Check my progress** → **Knee bend**, use the sample photo, read "About N°, estimate ±10°". Do not tap "Add to my chart" with the sample photo: it reads 90° because it is a squat frame. | "The same camera can estimate knee bend, so the chart stops being self-reported. It's an estimate, labelled as one." |
+| Audio playback | On the plan or Safety-stop card, or the live-coach intro, tap **🔊 Listen**. | "And every key message can be heard, not just read — the audio is pre-made, so it works in demo mode with no AI calls." |
 
 ## What the mentors asked for and what was built
 
@@ -63,7 +64,7 @@ Backup: the same link without `?demo=1` (live Claude, owner passcode needed toda
 
 ## Eval cases
 
-`evals/run.sh` (run by `scripts/verify.sh`; `BASE=` to target localhost; ~6 s, 60 end-to-end checks; 223 unit checks run separately with `npm test`). `EVAL_LIVE=1` adds real model calls (~15 s).
+`evals/run.sh` (run by `scripts/verify.sh`; `BASE=` to target localhost; ~6 s, 70 end-to-end checks; 457 unit checks run separately with `npm test`). `EVAL_LIVE=1` adds real model calls (~15 s).
 
 | # | Input | Expected | Check |
 |---|---|---|---|
@@ -86,6 +87,7 @@ Backup: the same link without `?demo=1` (live Claude, owner passcode needed toda
 | 17 | GET / | shows the activity widget labelled "Sample data" | contains |
 | 18 | unit tests: `lib/pose.ts` (30), `applyNotes` incl. deload wins | pass | `scripts/run-tests.sh` |
 | 19 | owner lock: public POST to paid routes (audit with frames, rom, notes, transcribe); response headers | 403 `locked`; saved samples still work; nosniff, frame deny, referrer and permissions policies present. 11 unit tests cover `lib/guard.ts` | status / headers / `scripts/run-tests.sh` |
+| 20 | static audio: manifest + clips | input manifest valid, 123 clips committed and served, transcripts match, no ElevenLabs refs in app code, Listen buttons on live/checkin pages | node / status / grep / contains |
 
 ## Riskiest piece
 

@@ -13,6 +13,10 @@ const RED_FLAGS: { label: string; re: RegExp }[] = [
   { label: "can't put weight on the leg", re: /(can[’']?t|cannot|can not) (put (any )?)?(weight|walk|stand)|chal nahi pa|weight nahi (daal|de)|pair (zameen )?pe (nahi )?rakh nahi/i },
 ];
 
+// Flag labels in RED_FLAGS order. lib/audio.ts maps these to spoken clips by index,
+// so scripts/test-audio.ts locks this list: renaming a label means re-rendering audio.
+export const RED_FLAG_LABELS: string[] = RED_FLAGS.map((f) => f.label);
+
 export function checkRedFlags(text: string): RedFlagResult {
   const matched = RED_FLAGS.filter((f) => f.re.test(text)).map((f) => f.label);
   return { hit: matched.length > 0, matched };

@@ -292,6 +292,37 @@ if [[ "$BASE" == https://* ]]; then
   hdr=$(curl -sI --max-time 10 "$BASE/" | tr -d "\r" | grep -ciE "^x-frame-options: DENY|^x-content-type-options: nosniff")
   [[ "$hdr" == "2" ]] && ok "security headers present" || bad "security headers present" "found $hdr of 2"
 fi
+# ── static audio: committed clips, zero runtime TTS ──
+echo "static audio"
+AUDIO_N=$(node -e 'console.log(require("./data/audio/input.json").items.length)')
+HAVE_N=$(ls public/audio/*.mp3 2>/dev/null | wc -l); HAVE_N=${HAVE_N//[[:space:]]/}
+if [[ "$HAVE_N" == "0" ]]; then
+  note "audio not generated yet (owner: ELEVENLABS_API_KEY=... node --experimental-strip-types --no-warnings scripts/generate-audio.ts)"
+else
+  [[ "$HAVE_N" == "$AUDIO_N" ]] && ok "audio: all $AUDIO_N clips committed" || bad "audio: all clips committed" "have $HAVE_N of $AUDIO_N"
+  bad_size=$(node -e '
+    const fs = require("fs");
+    const files = fs.readdirSync("public/audio").filter((f) => f.endsWith(".mp3"));
+    let total = 0;
+    for (const f of files) {
+      const s = fs.statSync("public/audio/" + f).size;
+      total += s;
+      if (s < 1024 || s > 307200) { console.log(`${f} ${s}B`); process.exit(0); }
+    }
+    if (total > 10485760) console.log(`total ${total}B`);')
+  [[ -z "$bad_size" ]] && ok "audio sizes in bounds (1 KB–300 KB each, < 10 MB total)" || bad "audio sizes in bounds" "$bad_size"
+  for f in ci-06 pl-04-en sf-02-en lc-05-en pl-03-hi; do
+    code=$(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' -r 0-1023 "$BASE/audio/$f.mp3" 2>/dev/null || true)
+    [[ "$code" == "200" || "$code" == "206" ]] && ok "audio /audio/$f.mp3 served" || bad "audio /audio/$f.mp3 served" "HTTP $code"
+  done
+fi
+if grep -rniE "elevenlabs|api\.elevenlabs\.io" app components lib 2>/dev/null; then
+  bad "no runtime TTS in app code" "found an ElevenLabs reference above"
+else
+  ok "no runtime TTS in app code"
+fi
+check "live page offers intro audio" "lc-12-en" curl -fsS --max-time 10 "$BASE/live?demo=1"
+check "checkin page offers example audio" "ci-06" curl -fsS --max-time 10 "$BASE/checkin?demo=1"
 # WhatsApp share redirect: goes to wa.me with the text; the number never appears in the repo or page.
 loc=$(curl -sS --max-time 10 -o /dev/null -w '%{http_code} %{redirect_url}' "$BASE/api/share/whatsapp?text=hello%20physio" 2>/dev/null || true)
 [[ "$loc" == 302\ https://wa.me/*text=hello%20physio ]] && ok "whatsapp share → 302 to a wa.me chat with the text" || bad "whatsapp share → 302 to a wa.me chat with the text" "$loc"

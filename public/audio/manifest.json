@@ -1,0 +1,748 @@
+{
+  "voice_id": "21m00Tcm4TlvDq8ikWAM",
+  "model_id": "eleven_multilingual_v2",
+  "output_format": "mp3_22050_32",
+  "max_chars": 20000,
+  "spent_chars": 5172,
+  "generated_at": "2026-12-18T15:27:22.339Z",
+  "items": [
+    {
+      "id": "lc-01-en",
+      "key": "5d2f6f44f5f012e1",
+      "chars": 20,
+      "file": "lc-01-en.mp3"
+    },
+    {
+      "id": "lc-01-hi",
+      "key": "9c1fb6d56e5878f1",
+      "chars": 18,
+      "file": "lc-01-hi.mp3"
+    },
+    {
+      "id": "lc-02-en",
+      "key": "5befb2a867628737",
+      "chars": 39,
+      "file": "lc-02-en.mp3"
+    },
+    {
+      "id": "lc-02-hi",
+      "key": "d1e9f9f9b4703e9d",
+      "chars": 38,
+      "file": "lc-02-hi.mp3"
+    },
+    {
+      "id": "lc-03-en",
+      "key": "38060240d0f2c0f4",
+      "chars": 21,
+      "file": "lc-03-en.mp3"
+    },
+    {
+      "id": "lc-03-hi",
+      "key": "a42c5aae96f43389",
+      "chars": 15,
+      "file": "lc-03-hi.mp3"
+    },
+    {
+      "id": "lc-04-en",
+      "key": "250898ff7ea0cc56",
+      "chars": 28,
+      "file": "lc-04-en.mp3"
+    },
+    {
+      "id": "lc-04-hi",
+      "key": "7c39996861d10d3c",
+      "chars": 29,
+      "file": "lc-04-hi.mp3"
+    },
+    {
+      "id": "lc-05-en",
+      "key": "d1b3cc8d1206af14",
+      "chars": 39,
+      "file": "lc-05-en.mp3"
+    },
+    {
+      "id": "lc-05-hi",
+      "key": "08a0bb94073ba23d",
+      "chars": 56,
+      "file": "lc-05-hi.mp3"
+    },
+    {
+      "id": "lc-06-en",
+      "key": "d4fe4f41df58afd4",
+      "chars": 40,
+      "file": "lc-06-en.mp3"
+    },
+    {
+      "id": "lc-06-hi",
+      "key": "affe10257b18c209",
+      "chars": 57,
+      "file": "lc-06-hi.mp3"
+    },
+    {
+      "id": "lc-07-en",
+      "key": "a12dd3ba5d5f3237",
+      "chars": 35,
+      "file": "lc-07-en.mp3"
+    },
+    {
+      "id": "lc-07-hi",
+      "key": "9857187cf4b22de1",
+      "chars": 36,
+      "file": "lc-07-hi.mp3"
+    },
+    {
+      "id": "lc-08-en",
+      "key": "8a93145c57c02688",
+      "chars": 33,
+      "file": "lc-08-en.mp3"
+    },
+    {
+      "id": "lc-08-hi",
+      "key": "371a630426c69c2c",
+      "chars": 41,
+      "file": "lc-08-hi.mp3"
+    },
+    {
+      "id": "lc-09-en",
+      "key": "b294306869854b58",
+      "chars": 25,
+      "file": "lc-09-en.mp3"
+    },
+    {
+      "id": "lc-09-hi",
+      "key": "2e69e60081df3612",
+      "chars": 33,
+      "file": "lc-09-hi.mp3"
+    },
+    {
+      "id": "lc-10-en",
+      "key": "dd2438fc6a425ba7",
+      "chars": 31,
+      "file": "lc-10-en.mp3"
+    },
+    {
+      "id": "lc-10-hi",
+      "key": "7d48cfa11542cc56",
+      "chars": 40,
+      "file": "lc-10-hi.mp3"
+    },
+    {
+      "id": "lc-11-en",
+      "key": "bdb84518dda4404a",
+      "chars": 45,
+      "file": "lc-11-en.mp3"
+    },
+    {
+      "id": "lc-11-hi",
+      "key": "905f36ed6800f12b",
+      "chars": 49,
+      "file": "lc-11-hi.mp3"
+    },
+    {
+      "id": "lc-12-en",
+      "key": "cfa89a9044c8c7f7",
+      "chars": 152,
+      "file": "lc-12-en.mp3"
+    },
+    {
+      "id": "lc-12-hi",
+      "key": "0bc04c0ebfbd716c",
+      "chars": 165,
+      "file": "lc-12-hi.mp3"
+    },
+    {
+      "id": "lc-13l-en",
+      "key": "adf0f8333dfda550",
+      "chars": 35,
+      "file": "lc-13l-en.mp3"
+    },
+    {
+      "id": "lc-13l-hi",
+      "key": "a22b714b44661af0",
+      "chars": 55,
+      "file": "lc-13l-hi.mp3"
+    },
+    {
+      "id": "lc-13r-en",
+      "key": "a03b4b1d04ac91d3",
+      "chars": 36,
+      "file": "lc-13r-en.mp3"
+    },
+    {
+      "id": "lc-13r-hi",
+      "key": "58fc7e8551f4cfc7",
+      "chars": 56,
+      "file": "lc-13r-hi.mp3"
+    },
+    {
+      "id": "n-01",
+      "key": "71b0f793355247f2",
+      "chars": 4,
+      "file": "n-01.mp3"
+    },
+    {
+      "id": "n-02",
+      "key": "4486dbce1874b4e7",
+      "chars": 4,
+      "file": "n-02.mp3"
+    },
+    {
+      "id": "n-03",
+      "key": "eef42d6c375cd7e0",
+      "chars": 6,
+      "file": "n-03.mp3"
+    },
+    {
+      "id": "n-04",
+      "key": "9dca82af6c6789c9",
+      "chars": 5,
+      "file": "n-04.mp3"
+    },
+    {
+      "id": "n-05",
+      "key": "8c125d4c4f27aba2",
+      "chars": 5,
+      "file": "n-05.mp3"
+    },
+    {
+      "id": "n-06",
+      "key": "ec168114a1c256e9",
+      "chars": 4,
+      "file": "n-06.mp3"
+    },
+    {
+      "id": "n-07",
+      "key": "cc5265ef70e51303",
+      "chars": 6,
+      "file": "n-07.mp3"
+    },
+    {
+      "id": "n-08",
+      "key": "603815fed78ecae6",
+      "chars": 6,
+      "file": "n-08.mp3"
+    },
+    {
+      "id": "n-09",
+      "key": "4e8412e0d3c0e8de",
+      "chars": 5,
+      "file": "n-09.mp3"
+    },
+    {
+      "id": "n-10",
+      "key": "6aaef27aa59a76c9",
+      "chars": 4,
+      "file": "n-10.mp3"
+    },
+    {
+      "id": "n-11",
+      "key": "d4b89bf17304310b",
+      "chars": 5,
+      "file": "n-11.mp3"
+    },
+    {
+      "id": "n-12",
+      "key": "e749db2c2e1f1f7f",
+      "chars": 11,
+      "file": "n-12.mp3"
+    },
+    {
+      "id": "sf-01-en",
+      "key": "c591d05b58a13060",
+      "chars": 23,
+      "file": "sf-01-en.mp3"
+    },
+    {
+      "id": "sf-01-hi",
+      "key": "30f06e5069e94982",
+      "chars": 25,
+      "file": "sf-01-hi.mp3"
+    },
+    {
+      "id": "sf-02-en",
+      "key": "3e47776a18324a4e",
+      "chars": 46,
+      "file": "sf-02-en.mp3"
+    },
+    {
+      "id": "sf-02-hi",
+      "key": "dd3a9a28370d25a1",
+      "chars": 51,
+      "file": "sf-02-hi.mp3"
+    },
+    {
+      "id": "sf-03-lead-en",
+      "key": "b17de0e0f3be5bdc",
+      "chars": 13,
+      "file": "sf-03-lead-en.mp3"
+    },
+    {
+      "id": "sf-03-lead-hi",
+      "key": "49bcc0cba9a8670d",
+      "chars": 12,
+      "file": "sf-03-lead-hi.mp3"
+    },
+    {
+      "id": "sf-03a-en",
+      "key": "3a9738469f2612a0",
+      "chars": 29,
+      "file": "sf-03a-en.mp3"
+    },
+    {
+      "id": "sf-03a-hi",
+      "key": "3f621a87ab60dc6a",
+      "chars": 35,
+      "file": "sf-03a-hi.mp3"
+    },
+    {
+      "id": "sf-03b-en",
+      "key": "04c68fb49508e4db",
+      "chars": 22,
+      "file": "sf-03b-en.mp3"
+    },
+    {
+      "id": "sf-03b-hi",
+      "key": "96256e250ceeb618",
+      "chars": 26,
+      "file": "sf-03b-hi.mp3"
+    },
+    {
+      "id": "sf-03c-en",
+      "key": "9d78b4a29c2eeb50",
+      "chars": 16,
+      "file": "sf-03c-en.mp3"
+    },
+    {
+      "id": "sf-03c-hi",
+      "key": "3e643e1cd24b42c9",
+      "chars": 22,
+      "file": "sf-03c-hi.mp3"
+    },
+    {
+      "id": "sf-03d-en",
+      "key": "ac29c317feca8f8a",
+      "chars": 34,
+      "file": "sf-03d-en.mp3"
+    },
+    {
+      "id": "sf-03d-hi",
+      "key": "fc2474485ba85cde",
+      "chars": 45,
+      "file": "sf-03d-hi.mp3"
+    },
+    {
+      "id": "sf-03e-en",
+      "key": "10364a306d0d6e0e",
+      "chars": 36,
+      "file": "sf-03e-en.mp3"
+    },
+    {
+      "id": "sf-03e-hi",
+      "key": "a1e6f8517ee61271",
+      "chars": 29,
+      "file": "sf-03e-hi.mp3"
+    },
+    {
+      "id": "sf-03f-en",
+      "key": "895f5001f24aaa09",
+      "chars": 13,
+      "file": "sf-03f-en.mp3"
+    },
+    {
+      "id": "sf-03f-hi",
+      "key": "24d3cef161c2799e",
+      "chars": 14,
+      "file": "sf-03f-hi.mp3"
+    },
+    {
+      "id": "sf-03g-en",
+      "key": "0760c2b2a5596b1a",
+      "chars": 16,
+      "file": "sf-03g-en.mp3"
+    },
+    {
+      "id": "sf-03g-hi",
+      "key": "6712a28161533532",
+      "chars": 30,
+      "file": "sf-03g-hi.mp3"
+    },
+    {
+      "id": "sf-03h-en",
+      "key": "fb6e6e13da8af491",
+      "chars": 28,
+      "file": "sf-03h-en.mp3"
+    },
+    {
+      "id": "sf-03h-hi",
+      "key": "66912bc13010f900",
+      "chars": 30,
+      "file": "sf-03h-hi.mp3"
+    },
+    {
+      "id": "sf-03-tail-en",
+      "key": "43433b42caa48e79",
+      "chars": 91,
+      "file": "sf-03-tail-en.mp3"
+    },
+    {
+      "id": "sf-03-tail-hi",
+      "key": "0da1990674daf123",
+      "chars": 82,
+      "file": "sf-03-tail-hi.mp3"
+    },
+    {
+      "id": "sf-04-en",
+      "key": "46f4d7df4175093e",
+      "chars": 116,
+      "file": "sf-04-en.mp3"
+    },
+    {
+      "id": "sf-04-hi",
+      "key": "d9a0466d4615f3c7",
+      "chars": 113,
+      "file": "sf-04-hi.mp3"
+    },
+    {
+      "id": "sf-05-en",
+      "key": "ec2e257e0a67e470",
+      "chars": 110,
+      "file": "sf-05-en.mp3"
+    },
+    {
+      "id": "sf-05-hi",
+      "key": "7c6c32a9a07fc269",
+      "chars": 121,
+      "file": "sf-05-hi.mp3"
+    },
+    {
+      "id": "sf-06-en",
+      "key": "5bdb0151a3e9998c",
+      "chars": 40,
+      "file": "sf-06-en.mp3"
+    },
+    {
+      "id": "sf-06-hi",
+      "key": "892606f6729a78ff",
+      "chars": 36,
+      "file": "sf-06-hi.mp3"
+    },
+    {
+      "id": "pl-01-en",
+      "key": "171724e0aff5ff7d",
+      "chars": 24,
+      "file": "pl-01-en.mp3"
+    },
+    {
+      "id": "pl-01-hi",
+      "key": "9cb3e9cc80411d2e",
+      "chars": 30,
+      "file": "pl-01-hi.mp3"
+    },
+    {
+      "id": "pl-02-en",
+      "key": "67548fab3ec48e5d",
+      "chars": 18,
+      "file": "pl-02-en.mp3"
+    },
+    {
+      "id": "pl-02-hi",
+      "key": "814d3e6d06ee62a9",
+      "chars": 18,
+      "file": "pl-02-hi.mp3"
+    },
+    {
+      "id": "pl-03-en",
+      "key": "1f9bb08a7d30610b",
+      "chars": 107,
+      "file": "pl-03-en.mp3"
+    },
+    {
+      "id": "pl-03-hi",
+      "key": "fbcd685e4aff556d",
+      "chars": 104,
+      "file": "pl-03-hi.mp3"
+    },
+    {
+      "id": "pl-04-en",
+      "key": "d1f549fa86d55d51",
+      "chars": 87,
+      "file": "pl-04-en.mp3"
+    },
+    {
+      "id": "pl-04-hi",
+      "key": "5b72759027cf591a",
+      "chars": 85,
+      "file": "pl-04-hi.mp3"
+    },
+    {
+      "id": "pl-05-en",
+      "key": "f2a084c47e59e87f",
+      "chars": 15,
+      "file": "pl-05-en.mp3"
+    },
+    {
+      "id": "pl-05-hi",
+      "key": "444729ef5fcba461",
+      "chars": 21,
+      "file": "pl-05-hi.mp3"
+    },
+    {
+      "id": "pl-06-en",
+      "key": "3b08825b12b8aa00",
+      "chars": 92,
+      "file": "pl-06-en.mp3"
+    },
+    {
+      "id": "pl-06-hi",
+      "key": "f560486fea76d4ca",
+      "chars": 87,
+      "file": "pl-06-hi.mp3"
+    },
+    {
+      "id": "pl-07-en",
+      "key": "09637f0040ba2950",
+      "chars": 22,
+      "file": "pl-07-en.mp3"
+    },
+    {
+      "id": "pl-07-hi",
+      "key": "b5e0117dd947b24c",
+      "chars": 19,
+      "file": "pl-07-hi.mp3"
+    },
+    {
+      "id": "pl-08-en",
+      "key": "20521e435d9f743c",
+      "chars": 23,
+      "file": "pl-08-en.mp3"
+    },
+    {
+      "id": "pl-08-hi",
+      "key": "79f2463f1ebb4e71",
+      "chars": 29,
+      "file": "pl-08-hi.mp3"
+    },
+    {
+      "id": "pl-09-en",
+      "key": "876e58a050909d2d",
+      "chars": 36,
+      "file": "pl-09-en.mp3"
+    },
+    {
+      "id": "pl-09-hi",
+      "key": "01bc69b1abf0ef27",
+      "chars": 41,
+      "file": "pl-09-hi.mp3"
+    },
+    {
+      "id": "pl-10-en",
+      "key": "7e66e72152055c28",
+      "chars": 87,
+      "file": "pl-10-en.mp3"
+    },
+    {
+      "id": "pl-10-hi",
+      "key": "47b0db1a64dee958",
+      "chars": 93,
+      "file": "pl-10-hi.mp3"
+    },
+    {
+      "id": "ex-01-en",
+      "key": "23b0e1f3bf8509c3",
+      "chars": 57,
+      "file": "ex-01-en.mp3"
+    },
+    {
+      "id": "ex-01-hi",
+      "key": "29576cab325861ba",
+      "chars": 60,
+      "file": "ex-01-hi.mp3"
+    },
+    {
+      "id": "ex-02-en",
+      "key": "bad3f5da7a9d71e6",
+      "chars": 26,
+      "file": "ex-02-en.mp3"
+    },
+    {
+      "id": "ex-02-hi",
+      "key": "31c91e652104b346",
+      "chars": 28,
+      "file": "ex-02-hi.mp3"
+    },
+    {
+      "id": "ex-03-en",
+      "key": "e021522293f61067",
+      "chars": 39,
+      "file": "ex-03-en.mp3"
+    },
+    {
+      "id": "ex-03-hi",
+      "key": "1ca06c2d273c48b5",
+      "chars": 41,
+      "file": "ex-03-hi.mp3"
+    },
+    {
+      "id": "ex-04-en",
+      "key": "3b44945497c605a4",
+      "chars": 34,
+      "file": "ex-04-en.mp3"
+    },
+    {
+      "id": "ex-04-hi",
+      "key": "de9d3327e882ec42",
+      "chars": 36,
+      "file": "ex-04-hi.mp3"
+    },
+    {
+      "id": "ex-05-en",
+      "key": "c2f9aae484e26a9a",
+      "chars": 34,
+      "file": "ex-05-en.mp3"
+    },
+    {
+      "id": "ex-05-hi",
+      "key": "7a14a3436fff760f",
+      "chars": 37,
+      "file": "ex-05-hi.mp3"
+    },
+    {
+      "id": "ex-06-en",
+      "key": "2295319cf37c38ce",
+      "chars": 45,
+      "file": "ex-06-en.mp3"
+    },
+    {
+      "id": "ex-06-hi",
+      "key": "2eab43346fbb2c58",
+      "chars": 46,
+      "file": "ex-06-hi.mp3"
+    },
+    {
+      "id": "ci-01-en",
+      "key": "b9ed182ce6f219ae",
+      "chars": 21,
+      "file": "ci-01-en.mp3"
+    },
+    {
+      "id": "ci-01-hi",
+      "key": "673b97bfdf59d839",
+      "chars": 21,
+      "file": "ci-01-hi.mp3"
+    },
+    {
+      "id": "ci-02-en",
+      "key": "ea4bac1690bae024",
+      "chars": 70,
+      "file": "ci-02-en.mp3"
+    },
+    {
+      "id": "ci-02-hi",
+      "key": "0a1ef4beeddbf9ff",
+      "chars": 76,
+      "file": "ci-02-hi.mp3"
+    },
+    {
+      "id": "ci-03-en",
+      "key": "2d6592dc87e722f7",
+      "chars": 52,
+      "file": "ci-03-en.mp3"
+    },
+    {
+      "id": "ci-03-hi",
+      "key": "ddac25718eba3f22",
+      "chars": 47,
+      "file": "ci-03-hi.mp3"
+    },
+    {
+      "id": "ci-04-en",
+      "key": "9670d3df3fd7c12d",
+      "chars": 77,
+      "file": "ci-04-en.mp3"
+    },
+    {
+      "id": "ci-04-hi",
+      "key": "ba6c6d7fa2ea0e20",
+      "chars": 76,
+      "file": "ci-04-hi.mp3"
+    },
+    {
+      "id": "ci-05-en",
+      "key": "c012cc1cf4567f42",
+      "chars": 17,
+      "file": "ci-05-en.mp3"
+    },
+    {
+      "id": "ci-05-hi",
+      "key": "b0258bacf764e66d",
+      "chars": 16,
+      "file": "ci-05-hi.mp3"
+    },
+    {
+      "id": "ci-06",
+      "key": "253676a73564e50d",
+      "chars": 69,
+      "file": "ci-06.mp3"
+    },
+    {
+      "id": "fc-01-en",
+      "key": "b3fa81f5040943fc",
+      "chars": 24,
+      "file": "fc-01-en.mp3"
+    },
+    {
+      "id": "fc-01-hi",
+      "key": "62cd48b62eb7441f",
+      "chars": 27,
+      "file": "fc-01-hi.mp3"
+    },
+    {
+      "id": "fc-02-en",
+      "key": "b93b0818c8a4c74f",
+      "chars": 40,
+      "file": "fc-02-en.mp3"
+    },
+    {
+      "id": "fc-02-hi",
+      "key": "616a24b8a861c36f",
+      "chars": 44,
+      "file": "fc-02-hi.mp3"
+    },
+    {
+      "id": "fc-03-en",
+      "key": "e35933e57d6c8d72",
+      "chars": 44,
+      "file": "fc-03-en.mp3"
+    },
+    {
+      "id": "fc-03-hi",
+      "key": "02cb375e3268a2c9",
+      "chars": 47,
+      "file": "fc-03-hi.mp3"
+    },
+    {
+      "id": "fc-04-en",
+      "key": "49a22affdcc470b1",
+      "chars": 42,
+      "file": "fc-04-en.mp3"
+    },
+    {
+      "id": "fc-04-hi",
+      "key": "71f94eb849d24274",
+      "chars": 45,
+      "file": "fc-04-hi.mp3"
+    },
+    {
+      "id": "au-01-en",
+      "key": "eda2f9b584e961b5",
+      "chars": 73,
+      "file": "au-01-en.mp3"
+    },
+    {
+      "id": "au-01-hi",
+      "key": "d14702f81c970909",
+      "chars": 87,
+      "file": "au-01-hi.mp3"
+    }
+  ]
+}

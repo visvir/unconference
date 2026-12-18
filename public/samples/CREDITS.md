@@ -13,3 +13,4 @@ Other files:
 
 - `rom-sample.jpg`: a still frame from `sideon.mp4` (same Pexels source and licence), used as the knee-bend sample photo.
 - `physio-note.pdf` and `physio-note.txt`: a fictional sample physio note written for the demo (the same text in two formats).
+- Spoken audio lives separately in `public/audio/` (see its `CREDITS.md`): synthetic stock voice, no real voices.

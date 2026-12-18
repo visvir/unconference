@@ -6,6 +6,9 @@ import { isDemo, loadAudit, loadNotes } from "@/lib/flow";
 import { applyNotes } from "@/lib/notes";
 import QuickPlan from "@/components/QuickPlan";
 import VoiceInput from "@/components/VoiceInput";
+import AudioPlay from "@/components/AudioPlay";
+import { planClip, restPlaylist, safetyPlaylist } from "@/lib/audio";
+import { transcriptFor } from "@/lib/audio-clips";
 import { useActivePatient } from "@/lib/useActivePatient";
 import { appendCheckIn, lastSession, refreshHistorySnapshots, syntheticYesterday, todayISO } from "@/lib/history";
 import { checkRedFlags, decidePlan } from "@/lib/rules";
@@ -60,6 +63,11 @@ export default function CheckInPage() {
     () => (audit?.video_usable ? Math.max(0, ...audit.findings.map((f) => f.severity)) : null),
     [audit],
   );
+  const planClips = plan
+    ? plan.exercises.length === 0
+      ? restPlaylist()
+      : [planClip(plan.decision)]
+    : [];
 
   async function submit() {
     if (!text.trim()) return;
@@ -116,10 +124,14 @@ export default function CheckInPage() {
 
   if (redFlag) {
     // Safety stop, in the app's own calm style: no plan is given, and it says clearly who to call.
+    const stopClips = safetyPlaylist(redFlag.matched);
     return (
       <main className="mx-auto w-full max-w-md flex-1 px-4 py-6">
         <span className="chip chip-warn">Before you train today</span>
         <h1 className="h-display mt-3 text-3xl">Let&apos;s check with your physio or surgeon first</h1>
+        <div className="mt-3">
+          <AudioPlay clips={stopClips} transcript={transcriptFor(stopClips)} label="Listen to this message" />
+        </div>
         <div className="card mt-4">
           <p className="text-base leading-relaxed text-ink">
             You mentioned <b>{redFlag.matched.join(", ")}</b>. That&apos;s worth getting looked at before your next session, so
@@ -190,9 +202,12 @@ export default function CheckInPage() {
           }}
         />
         {!text && (
-          <button onClick={() => { setText(EXAMPLE); setPlan(null); reqId.current++; }} className="link inline-flex min-h-11 items-center px-1 py-3 text-sm">
-            Use example
-          </button>
+          <>
+            <button onClick={() => { setText(EXAMPLE); setPlan(null); reqId.current++; }} className="link inline-flex min-h-11 items-center px-1 py-3 text-sm">
+              Use example
+            </button>
+            <AudioPlay clips={["ci-06"]} transcript={EXAMPLE} label="Listen to the example" />
+          </>
         )}
       </div>
 
@@ -256,6 +271,9 @@ export default function CheckInPage() {
           >
             {plan.decision === "deload" ? "Lighter day today" : "Go ahead with your plan"}
           </p>
+          <div className="mt-3">
+            <AudioPlay clips={planClips} transcript={transcriptFor(planClips)} label="Listen to today's summary" />
+          </div>
 
           <div className="mt-3 min-h-[3rem] text-base leading-relaxed text-ink">
             {explaining ? <span className="text-sm text-mute">Writing your note…</span> : plan.explanation}

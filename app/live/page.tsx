@@ -5,6 +5,9 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { PoseLandmarker } from "@mediapipe/tasks-vision"; // type-only: erased at build, keeps prerender safe
 import { isDemo } from "@/lib/flow";
 import { useActivePatient } from "@/lib/useActivePatient";
+import AudioPlay from "@/components/AudioPlay";
+import { audioUrl, cueClip } from "@/lib/audio";
+import { AUDIO_TRANSCRIPTS } from "@/lib/audio-clips";
 import {
   assess, smooth, RepCounter, type Landmarks, type Level,
   L_SHOULDER, R_SHOULDER, L_HIP, R_HIP, L_KNEE, R_KNEE, L_ANKLE, R_ANKLE,
@@ -58,6 +61,7 @@ export default function LivePage() {
   const loop = useRef({
     lastVideoTime: -1, lastSeen: 0, lastUi: 0, lastSpoken: 0, spokenCue: "",
     smoothed: null as Landmarks | null, counter: new RepCounter(), ui: START_UI, speak: false,
+    staticAudio: null as HTMLAudioElement | null,
   });
 
   function teardown() {
@@ -68,6 +72,8 @@ export default function LivePage() {
     try { landmarkerRef.current?.close(); } catch { /* already closed */ }
     landmarkerRef.current = null;
     if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    loop.current.staticAudio?.pause();
+    loop.current.staticAudio = null;
   }
 
   // Stop the camera and model when leaving the page.
@@ -88,7 +94,10 @@ export default function LivePage() {
     const next = !speak;
     setSpeak(next);
     loop.current.speak = next;
-    if (!next && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    if (!next) {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      loop.current.staticAudio?.pause();
+    }
   }
 
   function draw(lm: Landmarks | null, level: Level) {
@@ -120,6 +129,14 @@ export default function LivePage() {
     }
   }
 
+  function speakFallback(cue: string) {
+    if (!("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(new SpeechSynthesisUtterance(cue));
+    } catch { /* speech is optional */ }
+  }
+
   function publish(next: Ui, now: number) {
     const L = loop.current;
     const prev = L.ui;
@@ -128,14 +145,25 @@ export default function LivePage() {
       L.ui = next;
       setUi(next);
     }
-    // Spoken cues: only on change, at most once every 3 s.
-    if (L.speak && next.cue !== L.spokenCue && now - L.lastSpoken > 3000 && "speechSynthesis" in window) {
-      try {
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(new SpeechSynthesisUtterance(next.cue));
-        L.spokenCue = next.cue;
-        L.lastSpoken = now;
-      } catch { /* speech is optional */ }
+    // Spoken cues: only on change, at most once every 3 s. Static clips first,
+    // the device voice when a clip is missing or unknown.
+    if (L.speak && next.cue !== L.spokenCue && now - L.lastSpoken > 3000) {
+      L.spokenCue = next.cue;
+      L.lastSpoken = now;
+      const clip = cueClip(next.cue);
+      if (clip && typeof Audio !== "undefined") {
+        try {
+          L.staticAudio?.pause();
+          const el = new Audio(audioUrl(clip));
+          L.staticAudio = el;
+          el.onerror = () => speakFallback(next.cue);
+          el.play().catch(() => speakFallback(next.cue));
+        } catch {
+          speakFallback(next.cue);
+        }
+      } else {
+        speakFallback(next.cue);
+      }
     }
   }
 
@@ -246,6 +274,9 @@ export default function LivePage() {
         Prop your phone or laptop up, stand 2–3 m back facing the camera, and squat slowly. You get a cue on every
         rep. Nothing is recorded or uploaded.
       </p>
+      <div className="mt-3">
+        <AudioPlay clips={["lc-12-en"]} transcript={AUDIO_TRANSCRIPTS["lc-12-en"]} label="Listen to the intro" />
+      </div>
       <p className="mt-2 text-sm text-mute">We watch your <b>{leg}</b> (operated) knee.</p>
 
       {!active && (

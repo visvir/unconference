@@ -77,7 +77,7 @@ secret_scan() {
   local hits
   hits=$(git ls-files -co --exclude-standard 2>/dev/null \
     | grep -vE '(^|/)(package-lock\.json|uv\.lock|.*\.example)$' \
-    | xargs -I{} grep -lIE 'sk-ant-[A-Za-z0-9_-]{20,}|sk-(proj-)?[A-Za-z0-9]{32,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|AIza[0-9A-Za-z_-]{35}|xox[bp]-[A-Za-z0-9-]{20,}' {} 2>/dev/null)
+    | xargs -I{} grep -lIE 'sk-ant-[A-Za-z0-9_-]{20,}|sk-(proj-)?[A-Za-z0-9]{32,}|sk_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|AIza[0-9A-Za-z_-]{35}|xox[bp]-[A-Za-z0-9-]{20,}' {} 2>/dev/null)
   [[ -z "$hits" ]] || { echo "Possible API keys in: $hits"; return 1; }
 }
 git rev-parse --git-dir >/dev/null 2>&1 && run secrets secret_scan

@@ -60,6 +60,7 @@ rule are ordinary TypeScript with unit tests, and every plan shows the reasons b
 | **My recovery** | The five phases of ACL rehab with "you are here", plus past sessions | Seeded data |
 | **Share with my physio** | A progress summary, ready to send from the patient's own WhatsApp or Gmail | Built by code; the app sends nothing itself |
 | **Activity** | Steps, active minutes, sleep and a note when a big day adds load to the knee | Sample data (see below) |
+| **Audio playback** | Fixed plan/safety summaries and live-coach cues as replayable audio, always with the same text beside it | Pre-generated synthetic voice (static MP3); no runtime TTS |
 
 ## How it works
 
@@ -86,9 +87,9 @@ camera (live coach)                   never leaves the browser                  
 
 ## Quality and safety
 
-- **413 unit checks** across twelve test files (`npm test`): plan decisions, warning-sign phrases in English and
+- **457 unit checks** across thirteen test files (`npm test`): plan decisions, warning-sign phrases in English and
   Hinglish with false-alarm controls, pose logic, share links, the access lock, local profiles, protocol, history, wearables.
-- **60 end-to-end checks** against the deployed site (`evals/run.sh`): pages, response contracts, bad input,
+- **70 end-to-end checks** against the deployed site (`evals/run.sh`): pages, response contracts, bad input,
   locked routes and security headers.
 - **Test first for every bug.** Each fix started as a failing test.
 - **Access and cost protection.** Anything that spends money needs an owner passcode in production
@@ -111,6 +112,9 @@ This is a hackathon prototype, not a medical product.
 - **Not validated:** the squat scores, the knee-bend estimate and the live-coach thresholds have not been
   checked against physiotherapists or a goniometer. Everything is framed as an observation to discuss with a
   physio or surgeon, never a diagnosis.
+- **Pre-generated audio:** the `public/audio/*.mp3` files are a synthetic voice rendered once, offline, from
+  the scripts in `data/audio/input.json`. The app plays static files and makes no text-to-speech calls at
+  runtime; a transcript sits beside every Listen button.
 
 ## How it was built
 

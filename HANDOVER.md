@@ -2,14 +2,17 @@
 
 ## Status
 
-- **Live:** https://unconference-ruby.vercel.app (demo mode: `?demo=1`). The repository is public.
+- **Live:** https://unconference-ruby.vercel.app serves the post-burst app since 6 Dec 2026 (demo mode:
+  `?demo=1`). The judged buildathon demo is preserved on the `demo-freeze` branch and tag. The repository
+  is public.
 - **Result:** first prize at the Speedrun: Buildathon powered by Anthropic, Builders’ Day, Product
   (Un)Conference ’26, Bengaluru, 22 November 2026, among 100+ builders.
-- **Checks:** 413 unit checks across twelve test files and 60 end-to-end checks against production.
+- **Checks:** 457 unit checks across thirteen test files and 70 end-to-end checks against production.
 - **Built and working:** squat form check, live squat coach (beta), knee bend from a photo, daily check-in
   (typed or voice), warning-sign check, today's plan, physio's advice, 10-minute plan, My recovery, sharing
   with the physio, Activity card (sample data), local profiles, protocol-based plans (v1, doses provisional),
-  per-profile history, cautions surfacing, Apple Health import, Google Fit connection (off by default).
+  per-profile history, cautions surfacing, Apple Health import, Google Fit connection (off by default),
+  static audio playback for plan/safety/live cues (pre-generated MP3, zero runtime TTS).
 - **Samples:** two stock squat clips ("Wrong angle", "Clean squat"), one knee-bend photo and one fictional
   physio note. See [`public/samples/CREDITS.md`](public/samples/CREDITS.md).
 
@@ -78,14 +81,16 @@ Removal needs `--confirm-name`. A redeploy is needed after every change.
   camera.
 - **No WhatsApp number is built in.** Sharing opens the patient's own WhatsApp or mail app.
 - **Not a medical product.** Everything is an observation to discuss with a physio or surgeon.
+- **Audio is fixed scripts, not live narration:** only set summaries and cues have Listen buttons; Hinglish
+  clips are committed but unwired until a language toggle exists.
 
 ## Open housekeeping
 
-- **Demo freeze incomplete (Dec 2026).** The `demo-freeze` branch and tag are pushed as a restore point,
-  but the Vercel production-branch flip could not be applied: the project's settings page returns 404
-  ("This page doesn't exist") on this account, possibly plan-related. Consequence: pushes to `main`
-  still auto-deploy to production. Do NOT push `main` until the replacement strategy is decided; when in
-  doubt, restore production from `demo-freeze`.
+- **Deploy via CLI, not git push (Dec 2026).** Pushes to `main` do not trigger Vercel deployments
+  (Git integration silent; settings pages 404 on this account). Deploy with
+  `vercel deploy --prod --yes` from a commit authored by the Vercel team email (noreply authors are
+  rejected with TEAM_ACCESS_REQUIRED; use an empty `--allow-empty` commit with `-c user.email=` if
+  needed). `vercel git connect` may restore auto-deploy; untried.
 - Purge old git history of the removed media and names. This rewrites history and needs a force-push.
 - Delete old Vercel deployments. They are private behind a Vercel login.
 - Set a spend limit in the Anthropic Console.
